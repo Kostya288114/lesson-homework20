@@ -1,0 +1,212 @@
+<!-- <!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homework</title>
+
+    <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    #game {
+      display: flex;
+      gap: 40px;
+    }
+
+    .column {
+      border: 2px solid black;
+      padding: 10px;
+      min-width: 180px;
+      min-height: 250px;
+    }
+
+    .card {
+      border: 2px solid black;
+      padding: 8px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .selected {
+      border-color: blue;
+    }
+
+    .wrong {
+      border-color: red;
+    }
+  </style>
+  </head>
+
+  <body>
+
+    <header>
+
+    </header>
+
+    <main>
+
+      Задача 9.
+      Перекладач. Користувачу виводять змішані картки з словами на англійській і українській мові.
+      Користувач поступово клікає на картки (виділяємо синьою рамкою). 
+      Якщо знайдено правильні пари карток, що відповідають одному слову, то видаляємо ці картки. 
+      Інакше - виділяємо червоною рамкою і через секунду забираємо рамку.
+
+      <h2>Знайдіть пари слів</h2>
+
+      <div id="game"></div>
+
+      <script>
+    const words = [
+      { id: 0, en: 'table', ua: 'стіл' },
+      { id: 1, en: 'car', ua: 'автомобіль' },
+      { id: 2, en: 'bus', ua: 'автобус' },
+      { id: 3, en: 'man', ua: 'людина' },
+      { id: 4, en: 'boy', ua: 'хлопець' },
+      { id: 5, en: 'street', ua: 'вулиця' }
+    ]
+
+    class WordCard {
+      constructor(wordObj, lang, game) {
+        this.wordObj = wordObj
+        this.lang = lang
+        this.game = game
+      }
+
+      createElement() {
+        const div = document.createElement('div')
+
+        div.className = 'card'
+        div.innerText = this.wordObj[this.lang]
+
+        div.onclick = () => this.game.selectCard(this)
+
+        this.$el = div
+        return div
+      }
+
+      select() {
+        this.$el.classList.add('selected')
+      }
+
+      unselect() {
+        this.$el.classList.remove('selected')
+      }
+
+      wrong() {
+        this.$el.classList.add('wrong')
+      }
+
+      removeWrong() {
+        this.$el.classList.remove('wrong')
+      }
+
+      remove() {
+        this.$el.remove()
+      }
+    }
+
+    class TranslatorGame {
+      constructor(words) {
+        this.words = words
+        this.selectedCards = []
+      }
+
+      shuffle(arr) {
+        return [...arr].sort(() => Math.random() - 0.5)
+      }
+
+      selectCard(card) {
+        if (this.selectedCards.length === 2) return
+
+        if (this.selectedCards.includes(card)) return
+
+        card.select()
+        this.selectedCards.push(card)
+
+        if (this.selectedCards.length === 2) {
+          this.checkPair()
+        }
+      }
+
+      checkPair() {
+        const [card1, card2] = this.selectedCards
+
+        const isPair =
+          card1.wordObj.id === card2.wordObj.id &&
+          card1.lang !== card2.lang
+
+        if (isPair) {
+          setTimeout(() => {
+            card1.remove()
+            card2.remove()
+          }, 300)
+
+          this.selectedCards = []
+        }
+        else {
+          card1.wrong()
+          card2.wrong()
+
+          setTimeout(() => {
+            card1.unselect()
+            card2.unselect()
+
+            card1.removeWrong()
+            card2.removeWrong()
+
+            this.selectedCards = []
+          }, 1000)
+        }
+      }
+
+      render(selector) {
+        const container = document.querySelector(selector)
+
+        const enColumn = document.createElement('div')
+        const uaColumn = document.createElement('div')
+
+        enColumn.className = 'column'
+        uaColumn.className = 'column'
+
+        const enCards = this.shuffle(
+          this.words.map(word => new WordCard(word, 'en', this))
+        )
+
+        const uaCards = this.shuffle(
+          this.words.map(word => new WordCard(word, 'ua', this))
+        )
+
+        enCards.forEach(card =>
+          enColumn.append(card.createElement())
+        )
+
+        uaCards.forEach(card =>
+          uaColumn.append(card.createElement())
+        )
+
+        container.append(enColumn)
+        container.append(uaColumn)
+      }
+    }
+
+    const game = new TranslatorGame(words)
+    game.render('#game')
+  </script>
+
+    </main>
+
+    <footer>
+
+    </footer>
+
+  </body>
+</html> -->

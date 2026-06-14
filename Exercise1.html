@@ -1,0 +1,123 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homework</title>
+
+    <style>
+      .tanks {
+        width: 90px;
+        position: fixed;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+
+    </header>
+    <main>
+      Задача 2
+      Байрактар. З верхньої частини екрану у випадковій позиції по горизонталі
+      з’являються танки, які їдуть вниз. При кліку на танк він вибухає і зникає з екрану.
+
+      <script>
+
+        class Tanks {
+          constructor(imagesObj, maxStep, maxSpeed, cssObj) {
+            this.imagesObj = imagesObj
+            this.maxStep = maxStep
+            this.maxSpeed = maxSpeed
+            this.cssObj = cssObj
+          }
+
+          getRandomPosition() {
+            return Math.floor(Math.random() * 100)
+          }
+
+          setRandomDirection() {
+            this.vx = 0
+            this.vy = Math.random() * this.maxStep + 0.5
+          }
+
+          setPosition(left, top) {
+            this.$el.style.left = `${left}%`
+            this.$el.style.top = `${top}%`
+          }
+
+          move() {
+            this.topPosition += this.vy
+
+            if (this.topPosition > 100) {
+              this.topPosition = 0
+              this.leftPosition = this.getRandomPosition()
+            }
+
+            this.setPosition(this.leftPosition, this.topPosition)
+          }
+
+          start() {
+            const randomInterval = 200 + Math.floor(Math.random() * this.maxSpeed)
+            this.intervalID = setInterval(
+              () => this.move(),
+              randomInterval
+            )
+          }
+
+          onClick() {
+            this.$el.src = this.imagesObj.destroyed
+            clearInterval(this.intervalID)
+            this.timeoutID = setTimeout(
+              () => this.$el.remove(),
+              2000
+            )
+          }
+
+          createImg() {
+            const imgEl = document.createElement('img')
+            imgEl.src = this.imagesObj.alive
+            imgEl.className = this.cssObj.containerClass
+
+            this.leftPosition = this.getRandomPosition()
+            this.topPosition = this.getRandomPosition()
+            imgEl.onclick = this.onClick.bind(this)
+
+            return imgEl
+          }
+
+          render(targetSelector) {
+            const imgEl = this.createImg()
+            this.setRandomDirection()
+
+            this.$el = imgEl
+            this.setPosition(this.leftPosition, this.topPosition)
+            if (targetSelector) {
+              document.querySelector(targetSelector)?.append(imgEl)
+            }
+
+            return imgEl
+          }
+        }
+
+
+        const imagesObj = {
+          alive : './img/tank.png',
+          destroyed : './img/tank-on-fire.png'
+        }
+
+        for (let i = 0; i < 10; i++) {
+          const c1 = new Tanks(imagesObj, Math.random() * 2, Math.random() * 3000, {containerClass: 'tanks'})
+          c1.render('body')
+          c1.start()
+        }
+
+
+      </script>
+
+    </main>
+    <footer>
+
+    </footer>
+  </body>
+</html> -->
